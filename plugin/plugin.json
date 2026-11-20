@@ -4,7 +4,7 @@
     "email": "k.chatgpt@kevina.org",
     "name": "Kevin Atkinson"
   },
-  "description": "Evaluate candidates for SCOWL wordlists and draft GitHub-ready reports with SCOWL entries.",
+  "description": "Evaluate candidates for ESDB and draft GitHub-ready reports with ESDB entries.",
   "extensions": {
     "com.openai": {
       "interface": {
@@ -12,20 +12,19 @@
           "Interactive"
         ],
         "category": "Developer Tools",
-        "defaultPrompt": "Evaluate these words for inclusion in the SCOWL wordlists.",
         "developerName": "Kevin Atkinson",
-        "displayName": "SCOWL Word Evaluation",
-        "longDescription": "Evaluate words from chat, attached lists, or GitHub issues and individual comments. Assign SCOWL sizes and spelling variants, then draft a report with Signature and Extra entries.",
-        "shortDescription": "Evaluate words for SCOWL"
+        "displayName": "ESDB Word Evaluation",
+        "longDescription": "Evaluate words from chat, attached lists, or GitHub issues and individual comments. Assign ESDB sizes and spelling variants, then draft a report with Signature and Extra entries."
       }
     }
   },
   "keywords": [
+    "ESDB",
     "SCOWL",
     "wordlists",
     "spell checking",
     "lexicography"
   ],
-  "name": "scowl-word-evaluation",
-  "version": "0.1.5"
+  "name": "esdb-word-evaluation",
+  "version": "0.1.7"
 }

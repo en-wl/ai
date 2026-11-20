@@ -1,6 +1,6 @@
 ---
-name: scowl-word-evaluation
-description: Use when the user wants to evaluate English words or expressions for SCOWL wordlists, including a bare word, a list in chat or in an attachment, or candidate words in GitHub issues or specific issue comments when this plugin is selected.
+name: esdb-word-evaluation
+description: Use when the user wants to evaluate English words or expressions for inclusion in ESDB, including a bare word, a list in chat or in an attachment, or candidate words in GitHub issues or specific issue comments when this plugin is selected.
 ---
 
 # Instructions
@@ -17,6 +17,7 @@ To evaluate words, follow these steps in order.
 
 3. NEXT and ONLY after you have completed steps (1) and (2): Follow the instructions in the [_word formatting guidelines_](references/word_formatting_guidelines.md) to format the output.
 
-4. FINALLY, double check that: (1) the right variant code was used when there was more one spelling for a word within a SPELLING dialect; (2) you correctly followed the instructions in _word formatting guidelines_ when creating your report; (3) the final output, and especially the SCOWL text block, is formatted correctly.
+4. FINALLY, double check that: (1) the right variant code was used when there was more one spelling for a word within a SPELLING dialect; (2) you correctly followed the instructions in _word formatting guidelines_ when creating your report; (3) the final output, and especially the ESDB text block, is formatted correctly.
 
-Do not use entries in `scowl_sample.txt`, SCOWL, or VarCon info as evidence for inclusion, variant classification, or spelling codes.  When formatting the output use only the documentation files provided for this project.
+Do not use entries in `esdb_sample.txt`, SCOWL, ESDB, or VarCon info as evidence for inclusion, variant classification, or spelling codes.  When formatting the output use only the documentation files provided for this project.
+

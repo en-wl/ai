@@ -8,13 +8,13 @@
 
 * This guide tells you how to:
 
-  * Turn those results into SCOWL entries for this project.
-  * Structure the response (summary + SCOWL groups).
+  * Turn those results into ESDB entries for this project.
+  * Structure the response (summary + ESDB groups).
 
 * For all syntax and low-level format details, follow:
 
   * `file_format.md`
-  * `scowl_sample.txt`
+  * `esdb_sample.txt`
 
 * Output must be a clean report suitable for pasting directly into a GitHub
   issue comment, with no restatement of these guidelines or commentary on the
@@ -25,7 +25,7 @@
 
 For each lemma–POS from Step 1 (lemmas, POS, senses, inflectional/derived
 forms, spelling and dialect usage) create a GROUP for that lemma–POS as
-defined in `file_format.md`.  Use `scowl_sample.txt` as guide to understanding
+defined in `file_format.md`.  Use `esdb_sample.txt` as guide to understanding
 the specifications.
 
 Project-specific constraints:
@@ -33,7 +33,7 @@ Project-specific constraints:
 * Do not use the special `m`, `a`, `n_v`, or `aj_av` POS tags; keep noun,
   verb, adjective, and adverb in separate GROUPs.
 
-* When building the `SCOWL_INFO` grammar element, use only `SIZE`. The other
+* When building the `ESDB_INFO` grammar element, use only `SIZE`. The other
   optional parts are out of scope for this task.
 
 * The optional `USAGE-NOTE` grammar element is out of scope for this task.
@@ -46,7 +46,7 @@ Project-specific constraints:
 Step 1 has already identified which inflected and regularly derived forms
 exist and are used.
 
-Step 2 decides which of those to encode in the SCOWL derived segments.
+Step 2 decides which of those to encode in the ESDB derived segments.
 
 Follow the per-POS rules below.
 
@@ -164,7 +164,7 @@ This classification is used only to structure the output for this project.
 
 ## 6. Output structure and formatting
 
-Compose the complete report as Markdown, including the summary, SCOWL groups, and
+Compose the complete report as Markdown, including the summary, ESDB groups, and
 any issue headings, links, and attribution. Return the entire report in a single
 inline fenced `markdown` code block. Begin the reply with four backticks followed
 by `markdown` and end it with four backticks on their own line. If the report
@@ -200,7 +200,7 @@ If the words are not part of the GitHub issue, ignore this template.
 
 ### 6.2 Summary section
 
-Before the SCOWL entries, provide a summary of decisions.
+Before the ESDB entries, provide a summary of decisions.
 
 * Group entries by SIZE (60, then 70, then 80). Within each SIZE, list
   Signature entries first, then Extra. Within each of those, sort by lemma.
@@ -226,7 +226,7 @@ Before the SCOWL entries, provide a summary of decisions.
   separately with a brief reason (e.g., “misspelling only”, “too obscure”,
   “transient meme form”).
 
-### 6.3 SCOWL entries
+### 6.3 ESDB entries
 
 Output the **Signature** and **Extra** words in fenced `text` blocks.  Give
 each block its own subsection.  If a subsection would be empty, omit that

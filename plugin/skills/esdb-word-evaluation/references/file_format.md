@@ -1,7 +1,7 @@
 File Format
 -----------
 
-Most everything is stored in a single file (`scowl.txt`) with the following format:
+Most everything is stored in a single file with the following format:
 
     FILE := CLUSTER ...
             [FOOTNOTES]
@@ -13,7 +13,7 @@ Most everything is stored in a single file (`scowl.txt`) with the following form
              [GROUP-COMMENT]
              '\n'
 
-    LINE := SCOWL_INFO ': '
+    LINE := ESDB_INFO ': '
             [(VARIANT-INFO ' ' ... | OVERRIDE) ': ']
             LEMMA_INFO
             [': ' ENTRY ', ' ...]
@@ -21,7 +21,7 @@ Most everything is stored in a single file (`scowl.txt`) with the following form
             ['#' COMMENT] ...
             '\n'
 
-    SCOWL_INFO := SIZE [' ' REGION] [' ' CATEGORY] ([' ' TAG] ...)
+    ESDB_INFO := SIZE [' ' REGION] [' ' CATEGORY] ([' ' TAG] ...)
 
     LEMMA_INFO := LEMMA [' <' POS ['/' POS-CLASS ] '>'] [' {' DEFN-NOTE '}'] [' (' USAGE-NOTE ')']
 
@@ -69,7 +69,7 @@ together.  There is no indication within the file itself what the clusters are.
 
 A GROUP represents one sense of a word.  Groups are separated by empty lines.
 
-SIZE is the SCOWL size with larger numbers meaning less common words.
+SIZE is the ESDB size with larger numbers meaning less common words.
 The sizes have the following approximate meanings:
 
     35: small
