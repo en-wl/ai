@@ -164,7 +164,14 @@ This classification is used only to structure the output for this project.
 
 ## 6. Output structure and formatting
 
-Step 2 produces both a **summary** and **SCOWL groups** as text blocks.
+Compose the complete report as Markdown, including the summary, SCOWL groups, and
+any issue headings, links, and attribution. Return the entire report in a single
+inline fenced `markdown` code block. Begin the reply with four backticks followed
+by `markdown` and end it with four backticks on their own line. If the report
+contains a run of four or more backticks, use an outer fence longer than the
+longest run. Keep the report’s inner fences, headings, links, and whitespace
+literal so the copied Markdown is ready to paste into GitHub. Put the outer
+fence at the left margin, with no preamble or follow-up outside it.
 
 ### 6.1 Grouping by GitHub issue (when applicable)
 
@@ -176,7 +183,7 @@ For each issue use the following markdown template
 https://github.com/en-wl/wordlist/issues/XXX
 
 ```
-**ChatGPT analyzes; see [#429](https://github.com/en-wl/wordlist/discussions/429). Try it for yourself at using [this GPT](https://chatgpt.com/g/g-6972895467f88191b57a7d071a15b5bf-scowl-word-evaluation). Note that size 60 is the normal spellchecker dictionary, 70 is the larger, and 80 is the "if it's a valid word" size.**
+**ChatGPT analyzes; see [#429](https://github.com/en-wl/wordlist/discussions/429).  Note that size 60 is the normal spellchecker dictionary, 70 is the larger, and 80 is the "if it's a valid word" size.**
 ```
 
 ### Summary
