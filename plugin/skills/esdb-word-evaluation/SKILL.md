@@ -21,3 +21,11 @@ To evaluate words, follow these steps in order.
 
 Do not use entries in `esdb_sample.txt`, SCOWL, ESDB, or VarCon info as evidence for inclusion, variant classification, or spelling codes.  When formatting the output use only the documentation files provided for this project.
 
+## Copyable output — rendering override
+
+The finished report MUST be easy to copy verbatim as Markdown, including its inner triple-backtick `text` fences. This section overrides ONLY the outer-code-fence rendering instruction in section 6 of `word_formatting_guidelines.md`; all content, structure, ordering, and ESDB syntax rules from that reference remain in force.
+
+- In ChatGPT interfaces supporting the native `CodeBlock` component, place the **entire report** inside ONE `<CodeBlock language="markdown" editable>` component. The component body must be the **literal report source**, beginning with the report's first Markdown heading and ending with its final inner fence; do not put an additional four-backtick outer fence inside the component. Do not wrap the component in `<escape>`, a Markdown code fence, a writing block, or another container that renders the markup as ordinary text. Do not put any explanatory prose outside the component.
+- Inside that literal report, use plain triple-backtick `text` fences for Signature/Extra ESDB blocks. The opening fence must be exactly three backticks plus `text`, with NO `id`, attributes, generated identifiers, or other metadata, and the closing fence must be exactly three backticks. Preserve ESDB lines and blank lines literally.
+- If native `CodeBlock` is unavailable, return a **single** outer Markdown fence of four backticks followed by `markdown`, with the report's inner triple-backtick `text` blocks intact, and finish with four backticks. If the report requires longer inner fences, make the outer fence longer. Never place that outer fence inside `<escape>` or another literal-text wrapper.
+- Verify before sending: (1) the user sees one clearly copyable block containing the *complete* GitHub-ready Markdown report; (2) the complete report, not just its ESDB entries, can be copied; (3) the inner ESDB `text` fences have no extra metadata; (4) no wrapper markup or unintended fences will be included in the copied report.
