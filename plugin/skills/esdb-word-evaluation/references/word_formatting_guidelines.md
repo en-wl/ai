@@ -182,9 +182,7 @@ For each issue use the following markdown template
 
 https://github.com/en-wl/wordlist/issues/XXX
 
-```
 **ChatGPT analyzes; see [#429](https://github.com/en-wl/wordlist/discussions/429).  Note that size 60 is the normal spellchecker dictionary, 70 is the larger, and 80 is the "if it's a valid word" size.**
-```
 
 ### Summary
 
