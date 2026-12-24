@@ -34,34 +34,20 @@ def input_rows(conn, model):
 temp_override = None # Model temp. override
 
 models_config = {
-    # "claude-sonnet-4.5": {
-    #     "name": "anthropic/claude-sonnet-4.5",
-    #     "providers": ["anthropic", "google-vertex"],
-    #     "reasoning": "low",
-    #     "batch_size": 500,
-    # },
     "gpt-5.2": {
         "name": "openai/gpt-5.2",
         "providers": ["openai"],
         "reasoning": "low",
         "service_tier": "flex",
+        "max_output": 50000,
         "batch_size": 350, # 400
+        
     },
-    "gpt-5.3-chat": {
-        "name": "openai/gpt-5.3-chat",
-        "providers": ["openai"],
-        "service_tier": "flex",
-        "batch_size": 200,
-    },
-    #"gpt-5.4-nano": {
-    #    "name": "openai/gpt-5.4-nano",
-    #    "providers": ["openai"],
-    #    "batch_size": 200,
-    #},
     "gpt-5.4-mini": {
         "name": "openai/gpt-5.4-mini",
         "providers": ["openai"],
         "service_tier": "flex",
+        "max_output": 50000,
         "batch_size": 200,
     },
     "gpt-5.4": {
@@ -69,6 +55,7 @@ models_config = {
         "providers": ["openai"],
         "reasoning": "low",
         "service_tier": "flex",
+        "max_output": 50000,
         "batch_size": 350, # 400
     },
     "gpt-5.5": {
@@ -76,6 +63,7 @@ models_config = {
         "providers": ["openai"],
         "reasoning": "low",
         "service_tier": "flex",
+        "max_output": 50000,
         "batch_size": 350, # 400
     },
     "gpt-oss-120b": {
@@ -84,6 +72,14 @@ models_config = {
         #"providers": ["deepinfra/bf16"], # [], # "chutes/bf16"
         "reasoning": "medium",
         "batch_size": 100,
+    },
+    "gemini-helium": {
+        "name": "google/gemini-helium",
+        "providers": ["google-ai-studio"],
+        "reasoning": "low",
+        "service_tier": "flex",
+        "max_output": 50000,
+        "batch_size": 200,
     },
     "gemini-2.5-flash": {
         "name": "google/gemini-2.5-flash",
@@ -98,12 +94,6 @@ models_config = {
         #"provider": "deepinfra",
         "providers": ["parasail/bf16", "akashml/bf16", "venice/bf16"],
         "reasoning": "minimal",
-        "batch_size": 100,
-    },
-    "grok-4.1-fast": {
-        "name": "x-ai/grok-4.1-fast",
-        "providers": ["xai"],
-        "reasoning": "low",
         "batch_size": 100,
     },
     "deepseek-v3.2": {
@@ -148,6 +138,32 @@ models_config = {
         "repetition_penalty" : 1.0,
         "top_k": 20,
     },
+    "qwen4-35b-a3b": {
+        "name": "qwen4-35b-a3b-balanced",
+        "provider": "local-strata",
+        "reasoning": "none",
+        "batch_size": 20,
+        "max_output": 9000,
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty" : 1.5,
+        "repetition_penalty" : 1.0,
+    },
+    "qwen4-35b-a3b-thinking": {
+        "name": "qwen/qwen4-35b-a3b",
+        "providers": ["primeintellect/flex"],
+        "reasoning": "low",
+        "batch_size": 100,
+        "max_output": 20000,
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty" : 0.0,
+        "repetition_penalty" : 1.0,
+    }
     # "qwen3-235b-a22b-thinking": {
     #     "name": "qwen/qwen3-235b-a22b-thinking-2507",
     #     "providers": ["deepinfra/fp8", "novita/fp8", "atlas-cloud/fp8"],
@@ -245,6 +261,13 @@ providers = {
             "HTTP-Referer": http_referer,
         },
     },
+    #"local-llama": {}
+    "local-strata": {
+        "url": 'http://127.0.0.1:8081/v1/chat/completions',
+        "headers": {
+            "Content-Type": "application/json",
+        }
+    }
 }
 
 if any(m.get('provider') == 'deepinfra' for m in models_config.values()):

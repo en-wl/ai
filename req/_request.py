@@ -98,6 +98,9 @@ def send_prompt(model_alias, prompt):
         ],
     }
 
+    if provider_name == "local-strata":
+        payload["strata_prefix"] = {"messages": 1}
+
     if provider_name is None:
         payload["provider"] = {"only": model['providers']}
 
