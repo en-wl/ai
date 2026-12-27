@@ -1,0 +1,16 @@
+#!/usr/bin/python3
+
+import sqlite3
+import sys
+
+issue_num = sys.argv[1]
+
+conn = sqlite3.connect("data.db")
+
+for (uid, size, lemmas, pos) in conn.execute("select uid, size, lemmas, pos from input join github_issues using (uid) where issue_num = ? order by size, lemmas", (issue_num,)):
+    line = f"{size}: {lemmas} <{pos}>: "
+    scores = conn.execute("select model, score from model_size_scores where uid = ? and model in ('gpt-5.2', 'gemini-helium', 'qwen4-35b-a3b') order by score, model", (uid,))
+    line += ', '.join(f"{score:.1f} ({model})" for (model, score) in scores)
+    print(line)
+    
+
